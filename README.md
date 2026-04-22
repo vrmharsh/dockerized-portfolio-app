@@ -1,70 +1,135 @@
-# Getting Started with Create React App
+#  Dockerized Portfolio App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+##  Overview
 
-## Available Scripts
+This project is a dockerized version of my full-stack portfolio application.
+It demonstrates containerizing frontend and backend services using Docker and orchestrating them using Docker Compose.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+##  Architecture
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Frontend (React) → Backend (Node.js/Express) → MongoDB Atlas
+All services communicate over a Docker network.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+##  Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+* React
+* Node.js
+* Express
+* MongoDB Atlas
+* Docker
+* Docker Compose
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+##  Features
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+* Multi-container setup using Docker Compose
+* Frontend & backend containerization
+* Environment variable management
+* Container networking (service-to-service communication)
+* MongoDB Atlas integration
+* Optimized Docker images using multi-stage builds
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+##  Setup Instructions
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 1. Clone the repository
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+git clone https://github.com/vrmharsh/dockerized-portfolio-app.git
+cd dockerized-portfolio-app
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 2. Setup environment variables
 
-## Learn More
+Create `.env` file inside backend:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+cp backend/.env.example backend/.env
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Add your MongoDB connection string:
 
-### Code Splitting
+```env
+MYDATABASE=your_mongodb_connection_string
+PORT=5000
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+### 3. Build and run containers
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+docker compose up --build
+```
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+##  Access Application
 
-### Advanced Configuration
+* Frontend → http://localhost:3000
+* Backend → http://localhost:5000
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+##  Container Communication
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Inside Docker network:
 
-### `npm run build` fails to minify
+* Frontend should call backend using:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+  ```
+  http://backend-container:5000
+  ```
+* Do NOT use `localhost` inside containers.
+
+---
+
+##  Project Structure
+
+```
+.
+├── backend/
+│   ├── models/
+│   ├── router/
+│   ├── database/
+│   ├── index.js
+│   ├── Dockerfile
+│   └── .env (ignored)
+├── public/
+├── src/
+├── docker-compose.yml
+├── Dockerfile
+└── README.md
+```
+
+---
+
+##  Key Learnings
+
+* Dockerizing full-stack applications
+* Managing multi-container environments
+* Debugging container networking issues
+* Handling environment variables securely
+* Optimizing Docker images
+
+---
+
+##  Notes
+
+* `.env` file is ignored via `.gitignore` and `.dockerignore`
+* Ensure MongoDB Atlas IP access is configured
+* Do not commit sensitive credentials
+
+---
+
+## Author
+
+Harsh
