@@ -1,23 +1,47 @@
 import React, { useState } from "react";
 import "./Contact.css";
 import placeholder from "./Images/PlaceHolder.png";
+import { useNavigate} from "react-router-dom";
 
 const Contact = () => {
+
+  const navigate = useNavigate();
+
   const [name, updatedName] = useState("");
   const [email, updatedEmail] = useState("");
   const [phoneNumber, updatedPhoneNumber] = useState("");
   const [message, updatedMessage] = useState("");
-
+  const [successMessage, setSuccessMessage] = useState("");
   const [allUsers, setNewUsers] = useState([]);
 
-  const submit = (a) => {
+  const submit = async(a) => {
     a.preventDefault();
     const newUsers = {
       name: name,
       email: email,
-      phoneNumber: phoneNumber,
+      number: phoneNumber,
       message: message,
     };
+    try {  
+    const response = await fetch("http://localhost:5000/contact",{
+      method: "POST",
+      headers: {
+        "Content-Type":"application/json",
+      },
+      body: JSON.stringify(newUsers)
+    });
+
+    const data = await response.json();
+    console.log("Response:", data);
+
+    if(response.status==201){
+     console.log(response.status)
+     navigate("/successPage");
+    }
+
+  } catch (error){
+    console.log("Error:", error);
+  }
 
     setNewUsers([...allUsers, newUsers]);
     console.log(allUsers);
@@ -91,6 +115,15 @@ const Contact = () => {
                     />
                     <div className="valid-feedback">Looks good!</div>
                   </div>
+
+                  <div className="card-body">
+                     {successMessage && (
+                      <div style={{ color: "blue", marginBottom: "10px"}}>
+                        {successMessage}
+                      </div>
+                     )}
+                  </div>
+
                   <button className="btn btn-success">Submit</button>
                 </form>
               </div>
