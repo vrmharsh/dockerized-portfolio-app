@@ -27,5 +27,3 @@ networks:
   my-networks:
 
 
-
-# what if we do not have docker compose file then how will i put env and what if I do not want to use terminal method.
